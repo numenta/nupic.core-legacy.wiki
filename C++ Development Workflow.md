@@ -132,7 +132,7 @@ The above is translated into the proper compiler and linker flags when the nupic
 
 Internally, the examples and tests use `libnupic_core_solo`, which is `libnupic_core` without the externals bundled into the static library.
 
-Using `helloregion` as an example, `${COMMON_LIBS}` is a list of libraries to link in, including `libnupic_core_solo`, `${COMPILE_FLAGS}` is a set of compiler flags common to the project, `${BITNESS}` is `32` or `64` and ${STDLIB} is one of `-stdlib=libc++` or `-stdlib=libstdc++`.  For most use-cases, you can copy-and-paste the following, replacing the relevant variable names and source file(s):
+Using `helloregion` as an example, `${COMMON_LIBS}` is a list of libraries to link in, including `libnupic_core_solo`, `${COMPILE_FLAGS}` is a set of compiler flags common to the project, `${BITNESS}` is `32` or `64` and `${STDLIB}` is one of `-stdlib=libc++` or `-stdlib=libstdc++`.  For most use-cases, you can copy-and-paste the following, replacing the relevant variable names and source file(s):
 
 ```
 set(EXECUTABLE_HELLOREGION helloregion)
