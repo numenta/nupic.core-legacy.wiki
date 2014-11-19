@@ -101,3 +101,14 @@ set(TEST_HEADERS
 ```
 
 When you make changes to `CMakeLists.txt`, or if you need to change any of the arguments to `cmake`, you will need to re-run `cmake` in order to apply the changes and build the new Makefiles.  However, you need not run `cmake` between builds.  `make` will re-build any targets that depend on any files that have changed since the last build.  In order to do a completely clean build, remove the contents of the build directory (or completely remove the build directory), and re-run `cmake` to generate new Makefiles from scratch.
+
+## Using libnupic_core as a library
+
+Once built, and installed, `libnupic_core.a` is the static library, and can be found in `lib/` relative to the installation prefix.  Meanwhile, the headers can be found in `include/`, also relative to the installation prefix.  Including `libnupic_core` in your project is a matter of ensuring that the headers are available at compile-time (typically in the form of the `-I` or `-i` compiler flags), and `libnupic_core.a` is linked in at link-time.  For example, `-L<installation prefix>/lib -lnupic_core` for the link flags.  NuPIC, for example, also uses CMake, and utilizes the `find_library()` function, paired with `add_library()` to included `libnupic_core` in the project:
+
+```
+find_library(LIB_STATIC_NUPICCORE_LOC ${LIB_STATIC_NUPICCORE} "${NUPIC_CORE}/lib")
+add_library(${LIB_STATIC_NUPICCORE_LOC} STATIC IMPORTED GLOBAL)
+```
+
+The above is translated into the proper compiler and linker flags when the nupic build is configured.  See https://github.com/numenta/nupic/blob/master/CMakeLists.txt#L237-L240 for context.
