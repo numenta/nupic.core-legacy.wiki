@@ -143,3 +143,11 @@ set_target_properties(${EXECUTABLE_HELLOREGION}
                                  LINK_FLAGS "-m${BITNESS} ${STDLIB}")
 add_dependencies(${EXECUTABLE_HELLOREGION} ${COMMON_LIBS})
 ```
+
+`add_executable()` above, implicitly adds the `helloregion` target.  The executable that the above lines produce at build time can be executed with the `make helloregion` command.  In order to include the binary as part of the installation the target need be included in the install directives.  For example:
+
+```
+install(TARGETS
+        ${EXECUTABLE_HELLOREGION}
+        DESTINATION ${PROJECT_SOURCE_DIR}/bin)
+```
