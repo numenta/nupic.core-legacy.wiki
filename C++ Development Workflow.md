@@ -99,3 +99,5 @@ set(TEST_HEADERS
     test/unit/utils/RandomTest.hpp
     test/unit/utils/WatcherTest.hpp)
 ```
+
+When you make changes to `CMakeLists.txt`, or if you need to change any of the arguments to `cmake`, you will need to re-run `cmake` in order to apply the changes and build the new Makefiles.  However, you need not run `cmake` between builds.  `make` will re-build any targets that depend on any files that have changed since the last build.  In order to do a completely clean build, remove the contents of the build directory (or completely remove the build directory), and re-run `cmake` to generate new Makefiles from scratch.
