@@ -58,7 +58,7 @@ At which point, you can find all of the libraries and headers for nupic_core, an
 
 ### A Quick Primer on CMake
 
-CMake is a build configuration tool, and is used in our case to generate the build scripts necessary for building `nupic.core`.  CMake is invoked on the command like with the `cmake` command, but in some cases it may be `cmake28` or the like, depending on your OS.  The `cmake` command requires a path to a directory containing a `CMakeLists.txt` file, which is the primary configuration file used to configure a build.  An overview describing the format of `CMakeLists.txt` can be found at http://www.cmake.org/cmake-tutorial/.
+CMake is a build configuration tool, and is used in our case to generate the build scripts necessary for building `nupic.core`.  CMake is invoked on the command line with the `cmake` command, but in some cases it may be `cmake28` or the like, depending on your OS.  The `cmake` command requires a path to a directory containing a `CMakeLists.txt` file, which is the primary configuration file used to configure a build.  An overview describing the format of `CMakeLists.txt` can be found at http://www.cmake.org/cmake-tutorial/.
 
 ***
 
