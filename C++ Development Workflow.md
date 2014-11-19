@@ -56,6 +56,12 @@ At which point, you can find all of the libraries and headers for nupic_core, an
 
 ## Contributing to nupic.core
 
+### A Quick Primer on CMake
+
+CMake is a build configuration tool, and is used in our case to generate the build scripts necessary for building `nupic.core`.  CMake is invoked on the command like with the `cmake` command, but in some cases it may be `cmake28` or the like, depending on your OS.  The `cmake` command requires a path to a directory containing a `CMakeLists.txt` file, which is the primary configuration file used to configure a build.  An overview describing the format of `CMakeLists.txt` can be found at http://www.cmake.org/cmake-tutorial/.
+
+***
+
 All of the c++ source code can be found in `src/` relative to the root of the nupic.core source tree.  `src/CMakeLists.txt` is the CMake configuration file, which contains all of the instructions for building `libnupic_core`, examples, and associated unit tests.  Should you need to add a new file to be compiled along with, and linked into `libnupic_core`, the file must be included in the list of files in the associated `add_library()` function call in `src/CMakeLists.txt`.  For example:
 
 ```
