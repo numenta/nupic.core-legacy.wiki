@@ -1,5 +1,3 @@
-This is a work-in-progress re: https://github.com/numenta/nupic.core/issues/224
-
 nupic.core is a c++ project comprising the core algorithms of the Numenta Platform for Intelligent Computing (NuPIC) and uses [CMake](http://www.cmake.org/), a cross-platform build system generator, for automating many of the processes surrounding development.
 
 ## Getting Started
