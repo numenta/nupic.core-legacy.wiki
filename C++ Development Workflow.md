@@ -102,6 +102,21 @@ set(TEST_HEADERS
 
 When you make changes to `CMakeLists.txt`, or if you need to change any of the arguments to `cmake`, you will need to re-run `cmake` in order to apply the changes and build the new Makefiles.  However, you need not run `cmake` between builds.  `make` will re-build any targets that depend on any files that have changed since the last build.  In order to do a completely clean build, remove the contents of the build directory (or completely remove the build directory), and re-run `cmake` to generate new Makefiles from scratch.
 
+## Adding definitions
+
+Should you need to add new definitions, look for `add_definitions()` in `CMakeLists.txt` and add the definition to the list.  For example:
+
+```
+# Compiler `-D*` definitions
+add_definitions(-DNTA_PLATFORM_${PLATFORM}${BITNESS}
+                -DHAVE_CONFIG_H
+                -DNTA_INTERNAL
+                -DBOOST_NO_WREGEX
+                -DNUPIC2
+                -DNTA_ASSERTIONS_ON
+                -DNTA_ASM)
+```
+
 ## Using libnupic_core as a library
 
 Once built, and installed, `libnupic_core.a` is the static library, and can be found in `lib/` relative to the installation prefix.  Meanwhile, the headers can be found in `include/`, also relative to the installation prefix.  Including `libnupic_core` in your project is a matter of ensuring that the headers are available at compile-time (typically in the form of the `-I` or `-i` compiler flags), and `libnupic_core.a` is linked in at link-time (typically in the form of `-L<installation prefix>/lib -lnupic_core` link flags).  NuPIC, for example, also uses CMake and utilizes the `find_library()` function paired with `add_library()` to includ `libnupic_core` in the project:
@@ -117,7 +132,7 @@ The above is translated into the proper compiler and linker flags when the nupic
 
 Internally, the examples and tests use `libnupic_core_solo`, which is `libnupic_core` without the externals bundled into the static library.
 
-Using `helloregion` as an example, `${COMMON_LIBS}` is a list of libraries to link in, including `libnupic_core_solo`, ${COMPILE_FLAGS} is a set of compiler flags common to the project, `${BITNESS}` is `32` or `64` and ${STDLIB} is one of `-stdlib=libc++` or `-stdlib=libstdc++`.  For most use-cases, you can copy-and-paste the following, replacing the relevant variable names and source file(s):
+Using `helloregion` as an example, `${COMMON_LIBS}` is a list of libraries to link in, including `libnupic_core_solo`, `${COMPILE_FLAGS}` is a set of compiler flags common to the project, `${BITNESS}` is `32` or `64` and ${STDLIB} is one of `-stdlib=libc++` or `-stdlib=libstdc++`.  For most use-cases, you can copy-and-paste the following, replacing the relevant variable names and source file(s):
 
 ```
 set(EXECUTABLE_HELLOREGION helloregion)
