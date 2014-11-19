@@ -120,7 +120,7 @@ add_definitions(-DNTA_PLATFORM_${PLATFORM}${BITNESS}
 Once built, and installed, `libnupic_core.a` is the static library, and can be found in `lib/` relative to the installation prefix.  Meanwhile, the headers can be found in `include/`, also relative to the installation prefix.  Including `libnupic_core` in your project is a matter of ensuring that the headers are available at compile-time (typically in the form of the `-I` or `-i` compiler flags), and `libnupic_core.a` is linked in at link-time (typically in the form of `-L<installation prefix>/lib -lnupic_core` link flags).  NuPIC, for example, also uses CMake and utilizes the `find_library()` function paired with `add_library()` to includ `libnupic_core` in the project:
 
 ```
-find_library(LIB_STATIC_NUPICCORE_LOC ${LIB_STATIC_NUPICCORE} "${NUPIC_CORE}/lib")
+find_library(LIB_STATIC_NUPICCORE_LOC nupic_core "${NUPIC_CORE}/lib")
 add_library(${LIB_STATIC_NUPICCORE_LOC} STATIC IMPORTED GLOBAL)
 ```
 
