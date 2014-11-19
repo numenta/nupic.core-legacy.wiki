@@ -112,3 +112,19 @@ add_library(${LIB_STATIC_NUPICCORE_LOC} STATIC IMPORTED GLOBAL)
 ```
 
 The above is translated into the proper compiler and linker flags when the nupic build is configured.  See https://github.com/numenta/nupic/blob/master/CMakeLists.txt#L237-L240 for context.
+
+### Bundling additional examples into nupic.core
+
+Internally, the examples and tests use `libnupic_core_solo`, which is `libnupic_core` without the externals bundled into the static library.
+
+Using `helloregion` as an example, `${COMMON_LIBS}` is a list of libraries to link in, including `libnupic_core_solo`, ${COMPILE_FLAGS} is a set of compiler flags common to the project, `${BITNESS}` is `32` or `64` and ${STDLIB} is one of `-stdlib=libc++` or `-stdlib=libstdc++`.  For most use-cases, you can copy-and-paste the following, replacing the relevant variable names and source file(s):
+
+```
+set(EXECUTABLE_HELLOREGION helloregion)
+add_executable(${EXECUTABLE_HELLOREGION} examples/regions/helloregions.cpp)
+target_link_libraries(${EXECUTABLE_HELLOREGION} ${COMMON_LIBS})
+set_target_properties(${EXECUTABLE_HELLOREGION} 
+                      PROPERTIES COMPILE_FLAGS ${COMPILE_FLAGS})
+                                 LINK_FLAGS "-m${BITNESS} ${STDLIB}")
+add_dependencies(${EXECUTABLE_HELLOREGION} ${COMMON_LIBS})
+```
