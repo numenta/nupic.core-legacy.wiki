@@ -33,7 +33,7 @@ make -j4
 You may also get verbose output from `make` by setting the `VERBOSE` environment variable, which may be useful in diagnosing build errors or tweaking build flags:
 
 ```
-VERBOSE=1 make-j4
+VERBOSE=1 make -j4
 ```
 
 You can quickly test the build by running the unit tests with the `make tests_unit` command:
