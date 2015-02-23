@@ -7,7 +7,7 @@ nupic.core is a c++ project comprising the core algorithms of the Numenta Platfo
 - CMake 2.8 (or greater)
 - A c++ compiler that supports c++11 features.  One of the following:
   - llvm/clang
-  - GNU GCC 4.7 (or greater)
+  - GNU GCC 4.8 (or greater)
 - GNU Make
 
 ### Configure
