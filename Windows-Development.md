@@ -1,4 +1,6 @@
-The core library of NuPIC uses a CMake based system to define build characteristics. The [CMake-GUI](http://www.cmake.org/) application can be used to generator a Visual Studio 2015 (Win64) solution and project files. 
+The core library of NuPIC uses a CMake based system to define build and install procedures. The [CMake-GUI](http://www.cmake.org/) application can be used to generator a Visual Studio 2015 (Win64) solution and project files. 
+
+![An example of CMake GUI settings](https://github.com/numenta/nupic.core/blob/master/external/windows64/CMake%20GUI%20settings.PNG)
 
 Two environment variables must be setup before building the core; 
 
