@@ -9,7 +9,7 @@ Two environment variables must be setup before building the core;
 
 The following applications are required to rebuilt the core and external libraries;
 
-- [Microsoft Visual Studio Ultimate 2015 Preview](http://www.visualstudio.com/en-us/downloads/visual-studio-2015-downloads-vs) ([installer webpage](http://go.microsoft.com/?linkid=9863611&clcid=0x409))
+- [Microsoft Visual Studio Community 2015 RC](https://www.visualstudio.com/en-us/downloads/visual-studio-2015-downloads-vs) ([installer webpage](http://go.microsoft.com/fwlink/?LinkId=524433))
 - [CMake](http://www.cmake.org/) (version 3.1 onwards to get the Visual Studio 2015 generator).
 
 The following shows the CMake-GUI settings for the core library. 
