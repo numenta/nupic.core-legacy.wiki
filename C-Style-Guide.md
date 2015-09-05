@@ -1,1 +1,1 @@
-See the [C Codign Guide](https://github.com/numenta/nupic/wiki/C-Coding-Guide) in numenta/nupic.
+See the [C Coding Guide](https://github.com/numenta/nupic/wiki/C-Coding-Guide) in numenta/nupic.
