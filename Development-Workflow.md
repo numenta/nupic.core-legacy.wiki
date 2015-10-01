@@ -17,7 +17,7 @@ Create a `build` directory in which to run your build configuration, and execute
 ```
 mkdir -p build/scripts
 cd build/scripts
-cmake ../../src -DCMAKE_INSTALL_PREFIX=../release
+cmake ../.. -DCMAKE_INSTALL_PREFIX=../release
 ```
 
 The `-DCMAKE_INSTALL_PREFIX=../release` instructs CMake to build Makefiles that install into `../release` when you call `make install` later.  If omitted, the installation prefix is determined by CMake automatically, and by default  will likely be something like `/usr/local`, but may vary between systems.  It is recommended, however, to use an installation prefix that is dedicated to nupic.core and its external dependencies.
