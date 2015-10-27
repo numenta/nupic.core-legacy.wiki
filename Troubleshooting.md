@@ -25,8 +25,19 @@ It means the bindings didn't link to the capnp and kj library properly. To solve
 2. Configure using `./configure --prefix=/path/to/capnproto/build`
 3. Run `make -j4 && make install`
 4. Run `cd $NUPIC_CORE/build/scripts`
-5. Tell `cmake` about where you installed `capnproto` to by adding the following arguments to cmake: `-DEXTERNAL_CAPNP=1 -DCAPNPC_CXX=/path/to/capnproto/build/bin` .NB fix this with the other arguments
-6. If you're running inside a virtualenv, add:  `-DCMAKE_PYTHON_LIBRARY=/home/user/.pyenv/versions/2.7.10/lib/libpython2.7.so -DCMAKE_INCLUDE_DIR=/home/user/.pyenv/versions/2.7.10/include/python2.7`
+5. Tell `cmake` about where you installed `capnproto` to by running cmake with the following arguments:
+```
+cmake $NUPIC_CORE -DCMAKE_INSTALL_PREFIX=../release \ 
+-DCAPNP_INCLUDE_DIRS=/path/to/capnproto/build/include \
+-DCAPNP_LIBRARIES='/path/to/capnproto/build/lib/libkj.a;/path/to/capnproto/build/lib/libcapnp.a;/path/to/capnproto/build/lib/libcapnpc.a' \
+-DCAPNP_EXECUTABLE=/path/to/capnproto/build/bin/capnp \
+-DCAPNPC_CXX_EXECUTABLE=/path/to/capnproto/build/bin/capnpc-c++ 
+```
+6. If you're running inside a virtualenv, add:  
+```
+-DCMAKE_PYTHON_LIBRARY=/home/user/.pyenv/versions/2.7.10/lib/libpython2.7.so \
+-DCMAKE_INCLUDE_DIR=/home/user/.pyenv/versions/2.7.10/include/python2.7
+```
 7. Make sure the python bindings setup.py knows about where your capnp libraries are installed .NB I'm not sure if this is actually necessary
   * Edit `$NUPIC_CORE/bindings/py/setup.py`, add an entry to `commonLinkFlags` and `commonCompileFlags`: `"-L/path/to/capnp/build/lib"`
 7. Then `make -j5 && make install && cd $NUPIC_CORE && python setup.py install --nupic-core-dir=$NUPIC_CORE/build/release`
