@@ -1,6 +1,6 @@
 # NuPIC Core
 
-The core library of NuPIC uses a CMake based system to define build characteristics. The [CMake-GUI](http://www.cmake.org/) application can be used to generator a Visual Studio 2015 (Win64) solution and project files, ***or** Makefiles for use with MinGW GCC.
+The core library of NuPIC uses a CMake based system to define build characteristics. The [CMake-GUI](http://www.cmake.org/) application can be used to generator a Visual Studio 2015 (Win64) solution and project files, **or** Makefiles for use with MinGW GCC.
 
 Two environment variables must be setup before building the core; 
 
@@ -14,6 +14,10 @@ The following applications are required to rebuilt the core and external librari
 - [CMake](http://www.cmake.org/) (version 3.1 on-wards to get the Visual Studio 2015 generator).
 - [7-Zip](http://www.7-zip.org/)
 
+**Notes for MinGW GCC:**
+* It's convenient to extract the mingwpy_amd64_vc90.7z into a C:\mingwpy directory, and the libpython-cp27-none-win_amd64.7z into your Python 2.7 x64 directory (two .a library files into the \libs directory).
+* After extracting the MinGW GCC 7z archive, your PATH environment variable needs C:\mingwpy\bin adding to it.
+
 The following shows the CMake-GUI settings for the core library. 
 
 | Name | Value |
@@ -21,10 +25,6 @@ The following shows the CMake-GUI settings for the core library.
 | Source code | `%NUPIC_CORE_SOURCE%/src` |
 | Binaries | `%NUPIC_CORE_SOURCE%/build/scripts` |
 | CMAKE_INSTALL_PREFIX | `%NUPIC_CORE_SOURCE%/build/release` |
-
-**Notes for MinGW GCC:**
-* It's convenient to extract the mingwpy_amd64_vc90.7z into a C:\mingwpy directory, and the libpython-cp27-none-win_amd64.7z into your Python 2.7 x64 directory (two .a library files into the \libs directory).
-* After extracting the MinGW GCC 7z archive, your PATH environment variable needs C:\mingwpy\bin adding to it.
 
 ![An example of CMake GUI settings, for Microsoft Visual Studio 2015](https://github.com/numenta/nupic.core/blob/master/external/windows64/CMake%20GUI%20settings.PNG) 
 
