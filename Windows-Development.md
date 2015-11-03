@@ -1,6 +1,6 @@
 # NuPIC Core
 
-The core library of NuPIC uses a CMake based system to define build characteristics. The [CMake-GUI](http://www.cmake.org/) application can be used to generator a Visual Studio 2015 (Win64) solution and project files. 
+The core library of NuPIC uses a CMake based system to define build characteristics. The [CMake-GUI](http://www.cmake.org/) application can be used to generator a Visual Studio 2015 (Win64) solution and project files, as well as Makefiles for use with MinGW GCC.
 
 Two environment variables must be setup before building the core; 
 
@@ -10,6 +10,7 @@ Two environment variables must be setup before building the core;
 The following applications are required to rebuilt the core and external libraries;
 
 - [Microsoft Visual Studio Community 2015 RC](https://www.visualstudio.com/en-us/downloads/visual-studio-2015-downloads-vs) ([installer webpage](http://go.microsoft.com/fwlink/?LinkId=524433))
+- [**OR** MinGW GCC for Python](https://bitbucket.org/carlkl/mingw-w64-for-python/downloads)(package mingwpy_amd64_vc90.7z)
 - [CMake](http://www.cmake.org/) (version 3.1 onwards to get the Visual Studio 2015 generator).
 
 The following shows the CMake-GUI settings for the core library. 
@@ -20,9 +21,9 @@ The following shows the CMake-GUI settings for the core library.
 | Binaries | `%NUPIC_CORE_SOURCE%/build/scripts` |
 | CMAKE_INSTALL_PREFIX | `%NUPIC_CORE_SOURCE%/build/release` |
 
-![An example of CMake GUI settings](https://github.com/numenta/nupic.core/blob/master/external/windows64/CMake%20GUI%20settings.PNG)
+![An example of CMake GUI settings, for Microsoft Visual Studio 2015](https://github.com/numenta/nupic.core/blob/master/external/windows64/CMake%20GUI%20settings.PNG) 
 
-The `%NUPIC_CORE_SOURCE%/build/scripts/nupic_core.sln` solution (v140 platform toolset) has an ALL_BUILD project that can rebuild the x64 Release version of the core library and test programs. As well as running the cpp_region test and unit tests.
+The `%NUPIC_CORE_SOURCE%/build/scripts/nupic_core.sln` solution (v140 platform toolset) has an ALL_BUILD project that can rebuild the x64 Release version of the core library and test programs.
 
 **Notes:**
 * The `%NUPIC_CORE_SOURCE%/.gitignore` file has a rule that ignores any directory called `build/` from Git. A convenient place to store build dependencies, such as debug libraries, as branches change and CMake-GUI is rerun.
@@ -33,6 +34,8 @@ The `%NUPIC_CORE_SOURCE%/build/scripts/nupic_core.sln` solution (v140 platform t
 The INSTALL project has to be built separately. External libraries (x64 release) are stored in the Git repository, and packaged into the deployed version. When the ALL_BUILD project completes, a separate run of the INSTALL project copies the binaries, header, and library files into the `%NUPIC_CORE%` directory.
 
 The PACKAGE project implements the `src\CmakeLists.txt` file CPack packaging instructions. It takes the post-INSTALL release files and makes a tape archive file (tar format) that is then compressed (gzip format) into a single file. The `%NUPIC_CORE_SOURCE%\appveyor.yml` file shows an alternative method for library deployment using the 7z application.
+
+**TODO**: Update for GCC!
 
 The NuPIC core library file is split into two files;
 
