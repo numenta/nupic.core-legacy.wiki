@@ -1,6 +1,6 @@
 # NuPIC Core
 
-The core library of NuPIC uses a CMake based system to define build characteristics. The [CMake-GUI](http://www.cmake.org/) application can be used to generator a Visual Studio 2015 (Win64) solution and project files, as well as Makefiles for use with MinGW GCC.
+The core library of NuPIC uses a CMake based system to define build characteristics. The [CMake-GUI](http://www.cmake.org/) application can be used to generator a Visual Studio 2015 (Win64) solution and project files, ***or** Makefiles for use with MinGW GCC.
 
 Two environment variables must be setup before building the core; 
 
@@ -10,8 +10,9 @@ Two environment variables must be setup before building the core;
 The following applications are required to rebuilt the core and external libraries;
 
 - [Microsoft Visual Studio Community 2015 RC](https://www.visualstudio.com/en-us/downloads/visual-studio-2015-downloads-vs) ([installer webpage](http://go.microsoft.com/fwlink/?LinkId=524433))
-- [**OR** MinGW GCC for Python](https://bitbucket.org/carlkl/mingw-w64-for-python/downloads)(package mingwpy_amd64_vc90.7z)
-- [CMake](http://www.cmake.org/) (version 3.1 onwards to get the Visual Studio 2015 generator).
+- [MinGW GCC for Python](https://bitbucket.org/carlkl/mingw-w64-for-python/downloads) (package mingwpy_amd64_vc90.7z and libpython-cp27-none-win_amd64.7z)
+- [CMake](http://www.cmake.org/) (version 3.1 on-wards to get the Visual Studio 2015 generator).
+- [7-Zip](http://www.7-zip.org/)
 
 The following shows the CMake-GUI settings for the core library. 
 
@@ -21,21 +22,26 @@ The following shows the CMake-GUI settings for the core library.
 | Binaries | `%NUPIC_CORE_SOURCE%/build/scripts` |
 | CMAKE_INSTALL_PREFIX | `%NUPIC_CORE_SOURCE%/build/release` |
 
+**Notes for MinGW GCC:**
+* It's convenient to extract the mingwpy_amd64_vc90.7z into a C:\mingwpy directory, and the libpython-cp27-none-win_amd64.7z into your Python 2.7 x64 directory (two .a library files into the \libs directory).
+* After extracting the MinGW GCC 7z archive, your PATH environment variable needs C:\mingwpy\bin adding to it.
+
 ![An example of CMake GUI settings, for Microsoft Visual Studio 2015](https://github.com/numenta/nupic.core/blob/master/external/windows64/CMake%20GUI%20settings.PNG) 
 
-The `%NUPIC_CORE_SOURCE%/build/scripts/nupic_core.sln` solution (v140 platform toolset) has an ALL_BUILD project that can rebuild the x64 Release version of the core library and test programs.
-
-**Notes:**
-* The `%NUPIC_CORE_SOURCE%/.gitignore` file has a rule that ignores any directory called `build/` from Git. A convenient place to store build dependencies, such as debug libraries, as branches change and CMake-GUI is rerun.
+**Notes for Visual Studio:**
 * The `ZERO_CHECK` project is used by CMake during the build process. 
 * With this being a CMake based cross-platform project, any changes made to project configurations from within Visual Studio must be carried across to the `src\CMakeLists.txt` file to become permanent changes.  
 * Consequently, any changes made to `src\CMakeLists.txt` requires a _(re)_-run of CMake-GUI to configure and generate new Visual Studio project files with those changes. Make sure that Visual Studio is not running when this step occurs.  
 
+The `%NUPIC_CORE_SOURCE%/build/scripts/nupic_core.sln` solution (v140 platform toolset) has an ALL_BUILD project that can rebuild the x64 Release version of the core library and test programs.
+
+The `%NUPIC_CORE_SOURCE%/.gitignore` file has a rule that ignores any directory called `build/` from Git. A convenient place to store build dependencies, such as debug libraries, as branches change and CMake-GUI is rerun.
+
 The INSTALL project has to be built separately. External libraries (x64 release) are stored in the Git repository, and packaged into the deployed version. When the ALL_BUILD project completes, a separate run of the INSTALL project copies the binaries, header, and library files into the `%NUPIC_CORE%` directory.
 
-The PACKAGE project implements the `src\CmakeLists.txt` file CPack packaging instructions. It takes the post-INSTALL release files and makes a tape archive file (tar format) that is then compressed (gzip format) into a single file. The `%NUPIC_CORE_SOURCE%\appveyor.yml` file shows an alternative method for library deployment using the 7z application.
+The PACKAGE project implements the `src\CmakeLists.txt` file CPack packaging instructions. It takes the post-INSTALL release files and makes a tape archive file (tar format) that is then compressed (gzip format) into a single file. 
 
-**TODO**: Update for GCC!
+The `%NUPIC_CORE_SOURCE%\appveyor.yml` file shows an alternative method for library deployment using the 7z application.
 
 The NuPIC core library file is split into two files;
 
