@@ -1,24 +1,38 @@
 # NuPIC Core
 
-> The NuPIC Core C++ library can be built with MinGW GCC and Microsoft (MS) Visual C compilers. The associated Python SWIG nupic.bindings can **ONLY** be built with the MinGW GCC compiler. If you intend to only use the C++ library it is easier to use the MS Visual Studio 2015 Integrated Development Environment (IDE). **But** to use the C++ library with the NuPIC Python project you must build the library with the MinGW GCC tools.
+> The NuPIC Core C++ library can be built with MinGW GCC and Microsoft (MS) Visual C compilers. The associated Python SWIG nupic.bindings can **ONLY** be built with the MinGW GCC compiler. If you intend to just use the C++ library it is easier to use the MS Visual Studio 2015 Integrated Development Environment (IDE). **But** to use the C++ library with the NuPIC Python project you must build the library with the MinGW GCC tools.
 
-The NuPIC Core library uses a CMake based system to define build characteristics. And the Python SWIG side using distutil and setuptools. The [CMake-GUI](http://www.cmake.org/) application can be used to generate MS Visual Studio 2015 Win64 solution and project files, __or__ Unix Makefiles for use with MinGW GCC.
+The NuPIC Core library uses a CMake based system to define build characteristics. With the Python SWIG side using distutil and setuptools. The [CMake-GUI](http://www.cmake.org/) application can be used to generate Unix Makefiles for use with MinGW GCC, __or__ MS Visual Studio 2015 Win64 solution and project files.
 
-The following applications can be used to build the core, external libraries, and SWIG bindings;
+## Support applications
 
-- [Microsoft Visual Studio Community 2015 RC](https://www.visualstudio.com/en-us/downloads/visual-studio-2015-downloads-vs) ([installer webpage](http://go.microsoft.com/fwlink/?LinkId=524433))
-- [MinGW GCC for Python](https://bitbucket.org/carlkl/mingw-w64-for-python/downloads) (packages: mingwpy_amd64_vc90.7z and libpython-cp27-none-win_amd64.7z)
+The following applications are required when building the core library, external libraries, and SWIG bindings;
+
 - [CMake](http://www.cmake.org/) (version 3.1 on-wards to get the Visual Studio 2015 generator)
 - [Python 2.7.9+](https://www.python.org/downloads/windows/) (it must be the x86-64 version)
-- [7-Zip](http://www.7-zip.org/) (only for MinGW GCC)
-- [MSYS2](http://sourceforge.net/p/msys2/wiki/MSYS2%20introduction/) (only for rebuilding GCC versions of the external libraries)
+
+For building the SWIG bindings the following are required;
+
+- [MinGW GCC for Python](https://bitbucket.org/carlkl/mingw-w64-for-python/downloads) - Packages: mingwpy_amd64_vc90.7z and libpython-cp27-none-win_amd64.7z
+- [7-Zip](http://www.7-zip.org/), or any archive manager that can extract from ```.7z``` file.
+- [MSYS2](http://sourceforge.net/p/msys2/wiki/MSYS2%20introduction/) (_only_ for rebuilding GCC versions of the external libraries)
+
+For only using the C++ core library you require -
+
+- [Microsoft Visual Studio Community 2015 RC](https://www.visualstudio.com/en-us/downloads/visual-studio-2015-downloads-vs) ([installer webpage](http://go.microsoft.com/fwlink/?LinkId=524433))
+
+## Environment settings
 
 Two environment variables must be setup before using CMake to help with building the library and SWIG bindings; 
 
 - `NUPIC_CORE_SOURCE` points to the root of the core directories, and
 - `NUPIC_CORE` points to an installation directory.
 
-`NUPIC_CORE_SOURCE` is set to the directory you have `git clone` this project into. The following shows important CMake-GUI settings for the core library. 
+`NUPIC_CORE_SOURCE` is usually set to the directory you have `git clone` nupic.core into.
+
+## CMake settings
+
+The following shows important CMake-GUI settings for the core library. 
 
 | Name | Value |
 |:---- |:----- |
@@ -30,26 +44,30 @@ Two environment variables must be setup before using CMake to help with building
 
 The `%NUPIC_CORE_SOURCE%/.gitignore` file has a rule that ignores any directory called `build/` from Git. A convenient place to store build dependencies, such as debug libraries, as branches change and CMake-GUI is rerun.
 
-**Notes for MinGW GCC:**
+## Build notes
+
+The `%NUPIC_CORE_SOURCE%\appveyor.yml` file shows how the AppVeyor automated build system progresses through building, packaging, and deployment.
+
+The NuPIC Core C++ library file is split into two files;
+
+- `%NUPIC_CORE%/lib/nupic_core_solo.lib` contains _only_ the core library
+- `%NUPIC_CORE%/lib/nupic_core.lib` contains the core and support libraries
+
+### MinGWPy GCC
+
 * You must use the `mingwpy_amd64_vc90.7z` toolchain, other MinGW GCC toolchains do not work.
 * It's convenient to extract the `mingwpy_amd64_vc90.7z` into a `C:\mingwpy` directory.
 * The `libpython-cp27-none-win_amd64.7z` extracted into your Python 2.7 x64 directory (two .a library files placed into the \libs directory).
 * After extracting the MinGW GCC 7z archive, your PATH environment variable will then need `C:\mingwpy\bin;` adding to it. `mingw32-make` is used with the CMake generated Makefiles.
 
-**Notes for Visual Studio 2015:**
+### Visual Studio 2015
+
 * The `ZERO_CHECK` project is only used by CMake during the build process. 
 * With this being a CMake based cross-platform project, any changes made to project configurations from within Visual Studio must be carried across to the `src\CMakeLists.txt` file to become permanent changes.  
 * Consequently, any changes made to `src\CMakeLists.txt` requires a _(re)_-run of CMake-GUI to configure and generate new Visual Studio project files with those changes. Make sure that Visual Studio is not running when this step occurs.  
 * The `%NUPIC_CORE_SOURCE%/build/scripts/nupic_core.sln` solution (v140 platform toolset) has an `ALL_BUILD` project that can rebuild the x64 Release version of the core library and test programs.
 * The `INSTALL` project has to be built after building the main library. External libraries (x64 release) are stored in the Git repository, and packaged into the deployed version. When the `ALL_BUILD` project completes, a separate run of the `INSTALL` project copies the binaries, header, and library files into the `%NUPIC_CORE%` directory.
 * The `PACKAGE` project implements the `src\CmakeLists.txt` file CPack packaging instructions. It takes the post-INSTALL release files and makes a tape archive file (tar format) that is then compressed (gzip format) into a single file. 
-
-The `%NUPIC_CORE_SOURCE%\appveyor.yml` file shows an alternative method for library deployment using the 7z application.
-
-The NuPIC core C++ library file is split into two files;
-
-- `%NUPIC_CORE%/lib/nupic_core_solo.lib` contains _only_ the core library
-- `%NUPIC_CORE%/lib/nupic_core.lib` contains the core and support libraries
 
 ## Python SWIG bindings
 
