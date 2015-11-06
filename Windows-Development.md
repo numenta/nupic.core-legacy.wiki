@@ -13,11 +13,12 @@ The following applications are required when building the core library, external
 
 For building the SWIG bindings the following are required;
 
-- [MinGW GCC for Python](https://bitbucket.org/carlkl/mingw-w64-for-python/downloads) - Packages: mingwpy_amd64_vc90.7z and libpython-cp27-none-win_amd64.7z
-- [7-Zip](http://www.7-zip.org/), or any archive manager that can extract from ```.7z``` file.
-- [MSYS2](http://sourceforge.net/p/msys2/wiki/MSYS2%20introduction/) (_only_ for rebuilding GCC versions of the external libraries)
+- [MinGW GCC for Python](https://bitbucket.org/carlkl/mingw-w64-for-python/downloads) -  
+Packages: `mingwpy_amd64_vc90.7z` and `libpython-cp27-none-win_amd64.7z`
+- [7-Zip](http://www.7-zip.org/) or any archive manager that can extract from `.7z` file
+- [MSYS2](http://sourceforge.net/p/msys2/wiki/MSYS2%20introduction/) _Only_ for rebuilding GCC versions of external support libraries
 
-For only using the C++ core library you require -
+If you _only_ require the use of the C++ core library -
 
 - [Microsoft Visual Studio Community 2015 RC](https://www.visualstudio.com/en-us/downloads/visual-studio-2015-downloads-vs) ([installer webpage](http://go.microsoft.com/fwlink/?LinkId=524433))
 
@@ -32,13 +33,16 @@ Two environment variables must be setup before using CMake to help with building
 
 ## CMake settings
 
-The following shows important CMake-GUI settings for the core library. 
+The following table shows example common CMake-GUI settings for the core library. 
 
 | Name | Value |
 |:---- |:----- |
 | Source code | `%NUPIC_CORE_SOURCE%/src` |
 | Binaries | `%NUPIC_CORE_SOURCE%/build/scripts` |
 | CMAKE_INSTALL_PREFIX | `%NUPIC_CORE_SOURCE%/build/release` |
+
+To produce a solution and project files for use with Visual Studio, you must use the `Visual Studio 14 2015 Win64` CMake generator ([CMake version 3.1+](https://cmake.org/cmake/help/v3.1/generator/Visual%20Studio%2014%202015.html)).  
+For MinGWPy GCC you can use the `Unix Makefiles` generator.
 
 ![An example of CMake GUI settings, for Microsoft Visual Studio 2015](https://github.com/numenta/nupic.core/blob/master/external/windows64/CMake%20GUI%20settings.PNG) 
 
