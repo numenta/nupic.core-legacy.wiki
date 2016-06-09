@@ -35,7 +35,8 @@ The following applications are required when rebuilding the core C++ library, Py
 - [7-Zip](http://www.7-zip.org/) - Or any archive manager that can extract `.7z` files
 - [MinGW GCC for Python](https://bitbucket.org/carlkl/mingw-w64-for-python/downloads) - `mingwpy_amd64_vc90.7z` and `libpython-cp27-none-win_amd64.7z`
 - [NumPy C++ headers](http://www.lfd.uci.edu/~gohlke/pythonlibs/) - pip install `numpy-1.9.3+vanilla-cp27-none-win_amd64.whl` _or via_ MSys2 command `pacman -S mingw64/mingw-w64-x86_64-python2-numpy`
-- [MSYS2](http://sourceforge.net/p/msys2/wiki/MSYS2%20introduction/) - 64 bit version. Only needed when _rebuilding_ external support libraries with MinGWPy GCC or installing alternative support libraries
+- [MSYS2](http://sourceforge.net/p/msys2/wiki/MSYS2%20introduction/) - 64 bit version. Only needed when _rebuilding_ external support libraries with MinGWPy GCC or installing alternative support libraries.
+- [Git for Windows](https://git-scm.com/downloads) - Includes patch.exe required when building external libraries using Visual Studio. Make sure `C:\Program Files\Git\usr\bin` is added to your PATH environment variable.
 
 ## Rebuilding with CMake
 
